@@ -1,0 +1,54 @@
+{
+  "title": "스마트팩토리 · 설비와 전력",
+  "uid": "plant-power",
+  "schemaVersion": 40,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "구간별 전력량과 최고 전력",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "plant-db"
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select slot,wh,peak,milliwon from power order by slot desc",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "온도와 진동",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "plant-db"
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select device,count(*) as samples,avg(t) as temp,max(v) as vibration from telemetry group by device",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}
